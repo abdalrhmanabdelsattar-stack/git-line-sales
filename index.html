@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INCANDESCE — GIT Line Sales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7F8;
+      --surface: #FFFFFF;
+      --surface-2: #F8FBFC;
+      --surface-hover: #EEF6F7;
+      --border: #E2ECEF;
+      --border-strong: #C9DCE1;
+      --brand: #0B5D6B;
+      --brand-hover: #084853;
+      --brand-deep: #073842;
+      --brand-mid: #4B8D99;
+      --brand-mint: #A3D1D8;
+      --brand-soft: #E8F4F6;
+      --brand-bd: #B6DCE2;
+      --ink: #0F252E;
+      --muted: #5C747E;
+      --muted-2: #7F97A0;
+      --good-bg: #ECFDF3;
+      --good: #15803D;
+      --good-bd: #BBF7D0;
+      --warn-bg: #FFFBEB;
+      --warn: #B45309;
+      --warn-bar: #E58E26;
+      --warn-bd: #FDE68A;
+      --bad-bg: #FEF2F2;
+      --bad: #DC2626;
+      --bad-row: #FFF7F7;
+      --bad-bd: #FECACA;
+      --shadow-sm: 0 2px 10px -4px rgba(11, 93, 107, 0.08), 0 1px 2px rgba(11, 93, 107, 0.04);
+      --shadow-md: 0 12px 32px -12px rgba(11, 93, 107, 0.14), 0 2px 6px rgba(11, 93, 107, 0.05);
+      --shadow-pop: 0 20px 44px -10px rgba(7, 56, 66, 0.22);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    html.dark {
+      --bg: #071217;
+      --surface: #0F2028;
+      --surface-2: #132832;
+      --surface-hover: #183440;
+      --border: #1E3A46;
+      --border-strong: #2B4E5E;
+      --brand: #1E8FA3;
+      --brand-hover: #26A4BA;
+      --brand-deep: #E5F4F7;
+      --brand-mid: #5DAEC0;
+      --brand-mint: #2D6F7D;
+      --brand-soft: rgba(30, 143, 163, 0.16);
+      --brand-bd: rgba(38, 164, 186, 0.36);
+      --ink: #EEF6F8;
+      --muted: #93B0BC;
+      --muted-2: #6D8B97;
+      --good-bg: rgba(34, 197, 94, 0.16);
+      --good: #4ADE80;
+      --good-bd: rgba(74, 222, 128, 0.30);
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn: #FBBF24;
+      --warn-bar: #F59E0B;
+      --warn-bd: rgba(251, 191, 36, 0.30);
+      --bad-bg: rgba(239, 68, 68, 0.15);
+      --bad: #F87171;
+      --bad-row: rgba(239, 68, 68, 0.07);
+      --bad-bd: rgba(248, 113, 113, 0.35);
+      --shadow-sm: 0 4px 16px -6px rgba(0, 0, 0, 0.50);
+      --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+      --shadow-pop: 0 22px 48px -8px rgba(0, 0, 0, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: "Tajawal", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+      padding-bottom: 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, table { font-family: inherit; font-weight: 700; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Sticky Top Header */
+    .topbar-shell {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 4px rgba(11, 93, 107, 0.04);
+    }
+    .topbar {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { height: 30px; width: auto; display: block; flex-shrink: 0; }
+    html.dark .brand-logo { filter: brightness(1.6) saturate(0.9); }
+    .brand-text { display: flex; align-items: baseline; gap: 8px; }
+    .brand-word { font-size: 16px; font-weight: 900; letter-spacing: 0.04em; color: var(--brand-deep); }
+    .brand-sep { color: var(--border-strong); font-weight: 500; }
+    .brand-sub { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+
+    .nav-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-tab {
+      height: 32px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--ink); background: var(--surface-hover); }
+    .nav-tab.on {
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(11, 93, 107, 0.45);
+    }
+    .tab-cnt {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bad-bg);
+      color: var(--bad);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-tab.on .tab-cnt { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--good-bg);
+      border: 1px solid var(--good-bd);
+      color: var(--good);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sync-pill.syncing { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
+    .sync-pill.err { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+    .tbtn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .tbtn:hover { background: var(--surface-hover); border-color: var(--brand-bd); color: var(--brand-deep); }
+    .tbtn.icon { width: 34px; padding: 0; }
+    .unit-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      height: 34px;
+      align-items: center;
+    }
+    .unit-btn {
+      height: 26px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .unit-btn.on { background: var(--brand); color: #FFFFFF; }
+    .spin { display: inline-block; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Container */
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 4-KPI Row (No Duplicates + Solid Hero Card) */
+    .kpis {
+      display: grid;
+      grid-template-columns: 1.15fr repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .kpi.hero {
+      background: linear-gradient(145deg, #0B5D6B 0%, #08444F 100%);
+      border-color: #0B5D6B;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(11, 93, 107, 0.48);
+    }
+    html.dark .kpi.hero {
+      background: linear-gradient(145deg, #137A8C 0%, #0B4D59 100%);
+      border-color: #1E8FA3;
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-lbl { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .kpi.hero .kpi-lbl { color: rgba(255, 255, 255, 0.88); }
+    .kpi-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .kpi.hero .kpi-tag { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .kpi.hero .kpi-val { color: #FFFFFF; font-size: 28px; }
+    .kpi-val small { font-size: 13px; font-weight: 800; color: var(--muted); }
+    .kpi.hero .kpi-val small { color: rgba(255, 255, 255, 0.82); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kpi.hero .kpi-sub { color: rgba(255, 255, 255, 0.82); }
+    .kpi-prog { width: 100%; height: 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-top: 2px; }
+    .kpi-prog-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .kpi-spark { width: 100%; height: 28px; display: block; opacity: 0.92; }
+
+    /* Analytics Strip (2 Side-by-Side Cards) */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .panel-title { font-size: 15.5px; font-weight: 900; color: var(--brand-deep); }
+    .panel-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .legend { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    .sku-chart { display: flex; flex-direction: column; gap: 10px; }
+    .sku-bar-row {
+      display: grid;
+      grid-template-columns: 68px 1fr 112px;
+      align-items: center;
+      gap: 12px;
+    }
+    .sku-lbl { font-size: 12.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+    .sku-tracks { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .sku-nums { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; line-height: 1.25; white-space: nowrap; }
+    .sku-nums .n-s { color: var(--brand); font-weight: 900; }
+    .sku-nums .n-t { color: var(--muted); font-weight: 700; }
+
+    .rsm-list { display: flex; flex-direction: column; gap: 12px; justify-content: center; flex: 1; }
+    .rsm-comp-card {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.14s ease;
+    }
+    .rsm-comp-card:hover { border-color: var(--brand-bd); background: var(--surface-hover); }
+    .rsm-comp-card.on { border-color: var(--brand); background: var(--brand-soft); }
+    .rsm-comp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rsm-comp-name { font-size: 13.5px; font-weight: 900; color: var(--ink); }
+    .rsm-comp-val { font-size: 12.5px; font-weight: 800; color: var(--brand); }
+    .rsm-comp-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+
+    /* Unified Single-Row Filter Bar */
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 30;
+    }
+    .rsm-seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .rsm-btn {
+      height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .rsm-btn:hover { color: var(--ink); background: var(--surface-hover); }
+    .rsm-btn.on { background: var(--brand); color: #FFFFFF; box-shadow: 0 3px 10px -4px rgba(11, 93, 107, 0.45); }
+    .rsm-cnt { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+    .rsm-btn.on .rsm-cnt { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex: 1 1 420px; justify-content: flex-end; flex-wrap: wrap; }
+    .status-seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .st-btn {
+      height: 30px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .st-btn.on { background: var(--surface); color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    html.dark .st-btn.on { background: var(--brand); color: #FFFFFF; }
+
+    .dm-select {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      max-width: 210px;
+      outline: none;
+    }
+    .dm-select:focus { border-color: var(--brand); }
+
+    /* Opaque Search Combobox */
+    .combo-wrap { position: relative; flex: 1 1 210px; max-width: 300px; min-width: 170px; }
+    .combo-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0 6px 0 10px;
+    }
+    .combo-box:focus-within { background: var(--surface); border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .combo-input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .combo-input::placeholder { color: var(--muted-2); font-weight: 600; }
+    .combo-btn {
+      height: 26px;
+      min-width: 26px;
+      padding: 0 6px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .combo-btn:hover { background: var(--brand-soft); color: var(--brand); }
+    .combo-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 0;
+      right: 0;
+      min-width: 290px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-pop);
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 6px;
+      display: none;
+      z-index: 80;
+    }
+    .combo-menu.open { display: block; }
+    .c-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.12s;
+    }
+    .c-opt:hover { background: var(--surface-hover); }
+    .c-opt.on { background: var(--brand); color: #FFFFFF; }
+    .c-opt-sub { font-size: 11px; color: var(--muted); }
+    .c-opt.on .c-opt-sub { color: rgba(255, 255, 255, 0.8); }
+
+    /* Spotlight Rep Card */
+    .spotlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .spot-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .spot-name { font-size: 20px; font-weight: 900; color: var(--brand-deep); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-teal { background: var(--brand-soft); color: var(--brand); }
+    .b-good { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-bd); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-bd); }
+    .b-bad  { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+    .spot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .spot-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Data Table (Desktop Sticky Header) */
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .dir-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dir-title { font-size: 16px; font-weight: 900; color: var(--brand-deep); }
+    .dir-hint { font-size: 12px; color: var(--muted); }
+    .sort-seg {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-btn {
+      height: 29px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sort-btn.on { background: var(--brand); color: #FFFFFF; }
+
+    .tbl-wrap { overflow: auto; max-height: 680px; }
+    table.stbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 980px; }
+    table.stbl thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 11px 10px;
+      text-align: center;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+    table.stbl thead th:first-child { text-align: left; padding-left: 16px; }
+    table.stbl tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.12s; }
+    table.stbl tbody tr:hover { background: var(--surface-hover); }
+    table.stbl tbody tr.tr-ret { background: var(--bad-row); }
+    table.stbl tbody td { padding: 10px; text-align: center; white-space: nowrap; }
+    table.stbl tbody td:first-child { text-align: left; padding-left: 16px; }
+    table.stbl tfoot td {
+      position: sticky;
+      bottom: 0;
+      background: var(--surface-2);
+      border-top: 2px solid var(--border-strong);
+      padding: 11px 10px;
+      text-align: center;
+      font-weight: 900;
+    }
+    table.stbl tfoot td:first-child { text-align: left; padding-left: 16px; }
+    .ach-cell { display: inline-flex; align-items: center; gap: 7px; justify-content: flex-end; min-width: 116px; }
+    .ach-mini { width: 52px; height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .ach-mini > div { height: 100%; border-radius: 999px; }
+
+    /* Mobile Rep Cards */
+    .mob-cards { display: none; flex-direction: column; gap: 10px; padding: 12px; }
+    .m-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .m-card.is-ret { background: var(--bad-row); border-color: var(--bad-bd); }
+    .m-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .m-name { font-size: 14px; font-weight: 900; color: var(--ink); }
+    .m-dm { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .m-skus { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .m-sku {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 2px;
+      text-align: center;
+    }
+    .m-sku span { display: block; font-size: 9px; color: var(--muted); }
+    .m-sku strong { display: block; font-size: 11.5px; color: var(--ink); }
+    .m-sku.neg strong { color: var(--bad); }
+    .m-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); padding-top: 6px; border-top: 1px dashed var(--border); }
+
+    @media (max-width: 1120px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpis .kpi.hero { grid-column: 1 / -1; }
+      .analytics-grid { grid-template-columns: 1fr; }
+      .spot-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .topbar { padding: 10px 12px; gap: 8px; }
+      .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; justify-content: center; padding: 0 6px; font-size: 11.5px; }
+      .top-actions { gap: 5px; }
+      .sync-pill { height: 30px; font-size: 10.5px; padding: 0 9px; }
+      .tbtn { height: 30px; font-size: 11px; padding: 0 9px; }
+      .tbtn.icon { width: 30px; }
+      .unit-seg { height: 30px; }
+      .unit-btn { height: 22px; padding: 0 8px; font-size: 10.5px; }
+      .wrap { padding: 12px 12px 0; gap: 12px; }
+      .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .kpi { padding: 12px; }
+      .kpi-val { font-size: 19px; }
+      .kpi.hero .kpi-val { font-size: 23px; }
+      .toolbar-card { flex-direction: column; align-items: stretch; padding: 10px; }
+      .rsm-seg { width: 100%; display: grid; grid-template-columns: 1fr; }
+      .rsm-btn { justify-content: space-between; }
+      .toolbar-right { flex: none; flex-direction: column; align-items: stretch; }
+      .status-seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .dm-select { max-width: none; width: 100%; }
+      .combo-wrap { flex: none; max-width: none; width: 100%; }
+      .combo-menu { min-width: 0; }
+      .tbl-wrap { display: none; }
+      .mob-cards { display: flex; }
+      .spot-grid { grid-template-columns: repeat(2, 1fr); }
+      .sku-bar-row { grid-template-columns: 58px 1fr 94px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="INCANDESCE Logo" />
+        <div class="brand-text">
+          <span class="brand-word">INCANDESCE.</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-sub">GIT Line Sales</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main views">
+        <button type="button" class="nav-tab" id="tab-overview" onclick="setView('overview')">Overview</button>
+        <button type="button" class="nav-tab on" id="tab-team" onclick="setView('team')">Team Sales</button>
+        <button type="button" class="nav-tab" id="tab-returns" onclick="setView('returns')">
+          Returns <span class="tab-cnt" id="tab-ret-cnt">0</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="sync-pill" id="syncPill">
+          <span class="dot"></span>
+          <span id="syncText">Connecting...</span>
+        </div>
+        <a class="tbtn" href="https://docs.google.com/spreadsheets/d/1Z-MsG6As-KK2uNDnFur4soKSO50UvvxHujtLN6Tjxac/edit" target="_blank" rel="noopener">Sheet ↗</a>
+        <button type="button" class="tbtn" id="btnRefresh" title="Refresh from Google Sheet">
+          <span id="refreshIcon">↻</span><span>Refresh</span>
+        </button>
+        <div class="unit-seg" role="group" aria-label="Display unit">
+          <button type="button" class="unit-btn on" id="btnVal">EGP</button>
+          <button type="button" class="unit-btn" id="btnQty">Packs</button>
+        </div>
+        <button type="button" class="tbtn" id="btnCsv">CSV ↓</button>
+        <button type="button" class="tbtn icon" id="btnTheme" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <!-- 4-Card KPI Row (No Duplicate Cards) -->
+    <section class="kpis" id="kpis"></section>
+
+    <!-- Compact Analytics Strip -->
+    <section class="analytics-grid" id="analyticsSection">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Sales vs. Target by Product</div>
+            <div class="panel-sub" id="prodChartSub">All GIT Line</div>
+          </div>
+          <div class="legend">
+            <span class="leg-item"><span class="leg-dot" style="background:var(--brand)"></span>Sales</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--brand-mint)"></span>Target</span>
+          </div>
+        </div>
+        <div class="sku-chart" id="skuChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">RSM Comparison</div>
+            <div class="panel-sub">Click an RSM to filter</div>
+          </div>
+        </div>
+        <div class="rsm-list" id="rsmCompList"></div>
+      </div>
+    </section>
+
+    <!-- Unified Single-Row Filter Bar -->
+    <section class="toolbar-card">
+      <div class="rsm-seg" id="rsmSeg"></div>
+
+      <div class="toolbar-right">
+        <div class="status-seg" role="group" aria-label="Rep status">
+          <button type="button" data-st="all" class="st-btn on">All</button>
+          <button type="button" data-st="active" class="st-btn">Active</button>
+          <button type="button" data-st="vacant" class="st-btn">Vacant</button>
+        </div>
+
+        <select id="dmSelect" class="dm-select" aria-label="Filter by District Manager"></select>
+
+        <div class="combo-wrap" id="comboWrap">
+          <div class="combo-box" id="repPickerBox">
+            <input id="repSearch" type="text" class="combo-input" autocomplete="off" placeholder="Search rep, code, or DM..." />
+            <button id="btnClearRep" type="button" class="combo-btn" style="display:none;color:var(--bad)" title="Clear selection">✕</button>
+            <button id="repToggle" type="button" class="combo-btn" aria-label="Open Medical Rep list">▾</button>
+          </div>
+          <div id="repDropdown" class="combo-menu"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Breakdown Spotlight (when single rep picked) -->
+    <div id="repSpotlight" style="display:none;"></div>
+
+    <!-- Main Table Card + Mobile Cards -->
+    <section class="dir-card" id="tableCard">
+      <div class="dir-head">
+        <div>
+          <div class="dir-title" id="tblTitle">GIT Line</div>
+          <div class="dir-hint">Click any row to expand 5-product breakdown</div>
+        </div>
+        <div class="sort-seg" role="group" aria-label="Sort">
+          <button type="button" data-sort="s" class="sort-btn on">Top Sales</button>
+          <button type="button" data-sort="ach" class="sort-btn">Top Ach%</button>
+          <button type="button" data-sort="cr" class="sort-btn">Call Rate</button>
+          <button type="button" data-sort="name" class="sort-btn">A–Z</button>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="stbl">
+          <thead><tr id="tblHead"></tr></thead>
+          <tbody id="tblBody"></tbody>
+          <tfoot id="tblFoot"></tfoot>
+        </table>
+      </div>
+      <div class="mob-cards" id="mobCards"></div>
+    </section>
+  </div>
+
+  <script>
+    const SHEET_ID = "1Z-MsG6As-KK2uNDnFur4soKSO50UvvxHujtLN6Tjxac";
+    const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=RawData`;
+
+    let DATA = {"period":"Nov 2026","rsms":["Ahmed Mostafa AbdelAzeem","Islam Hosny Rabiea"],"dms":[],"items":["Carbocands 30 tab","INCAN-B COMB 30 TAB","INCAN-D 30 tab","INCAN-D Advance 30 tab","VONOPRAMER 20MG 30 TAB"],"rows":[]};
+
+    const COL_ORDER = [0, 4, 1, 2, 3];
+    const COL_LABELS = ["Carbo", "Vono 20", "Incan-B", "Incan-D", "Advance"];
+    const SHORT_NAME = ["Carbocands 30", "INCAN-B COMB", "INCAN-D 30", "INCAN-D Adv", "Vonopramer 20"];
+
+    const state = {
+      view: "team",
+      mode: "val",
+      rsm: -1,
+      dm: -1,
+      status: "all",
+      rep: "",
+      sort: "s",
+      expanded: null,
+      ddOpen: false
+    };
+
+    const isVac = n => String(n || "").toLowerCase().includes("vacant");
+    const fmt = (n, d = 0) => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const ts = r => state.mode === "val" ? [r[7], r[8]] : [r[5], r[6]];
+    const unit = () => state.mode === "val" ? "EGP" : "Packs";
+    const dec = () => state.mode === "qty" ? 1 : 0;
+    const achColor = p => p >= 35 ? "var(--good)" : p >= 15 ? "var(--warn)" : "var(--bad)";
+    const achBg = p => p >= 35 ? "var(--good-bg)" : p >= 15 ? "var(--warn-bg)" : "var(--bad-bg)";
+    const crColor = p => p >= 85 ? "var(--good)" : p >= 60 ? "var(--warn)" : "var(--bad)";
+    const crBg = p => p >= 85 ? "var(--good-bg)" : p >= 60 ? "var(--warn-bg)" : "var(--bad-bg)";
+
+    // Clean raw Google Sheet placeholders for display only
+    function cleanLabel(raw) {
+      if (!raw) return "";
+      let s = String(raw).trim();
+      s = s.replace(/^Vacant_DM_/i, "Vacant — ");
+      s = s.replace(/^Vacant_MR_/i, "Vacant — ");
+      s = s.replace(/_GIT$/i, "");
+      s = s.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+      return s;
+    }
+    function shortRsm(name) {
+      if (!name) return "";
+      const parts = name.split(" ");
+      return parts.length >= 2 ? parts[0] + " " + parts[1] : name;
+    }
+    function sparkSvg(stroke, fill, pathD) {
+      const gid = "sp" + stroke.replace(/[^a-z0-9]/gi, "");
+      return `<svg class="kpi-spark" viewBox="0 0 180 32" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${fill}" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="${fill}" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="${pathD} L180,32 L0,32 Z" fill="url(#${gid})"/>
+        <path d="${pathD}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"') {
+          if (inQuotes && next === '"') { cell += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell); cell = "";
+        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell);
+          if (row.some(c => c.trim() !== "")) rows.push(row);
+          row = []; cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell);
+        if (row.some(c => c.trim() !== "")) rows.push(row);
+      }
+      return rows;
+    }
+    const parseNum = v => { const n = parseFloat(String(v || "0").replace(/,/g, "").trim()); return isNaN(n) ? 0 : n; };
+    const parseOptNum = v => { const s = String(v ?? "").replace(/,/g, "").replace(/%/g, "").trim(); if (s === "") return null; const n = parseFloat(s); return isNaN(n) ? null : n; };
+
+    async function syncFromSheet() {
+      const pill = document.getElementById("syncPill");
+      const icon = document.getElementById("refreshIcon");
+      const text = document.getElementById("syncText");
+      pill.className = "sync-pill syncing";
+      icon.classList.add("spin");
+      text.textContent = "Syncing...";
+      try {
+        const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csv = await res.text();
+        const table = parseCSV(csv);
+        if (table.length < 2) throw new Error("Empty sheet");
+        const rsms = [], dms = [], items = [];
+        const idx = (arr, val) => { const k = val.trim(); let i = arr.indexOf(k); if (i < 0) { i = arr.length; arr.push(k); } return i; };
+        const rows = [];
+        let period = "Live";
+        for (let i = 1; i < table.length; i++) {
+          const c = table[i];
+          if (!c[2] || !c[4]) continue;
+          const rIdx = idx(rsms, c[0] || "Unknown");
+          const dIdx = idx(dms, c[1] || "Unknown");
+          const iIdx = idx(items, c[4]);
+          if (c[10] && c[10].trim()) period = c[10].trim();
+          rows.push([
+            rIdx, dIdx, c[2].trim(), (c[3] || "").trim(), iIdx,
+            parseNum(c[5]), parseNum(c[6]), parseNum(c[7]), parseNum(c[8]),
+            parseOptNum(c[11]), parseOptNum(c[12]), parseOptNum(c[13])
+          ]);
+        }
+        if (!rows.length) throw new Error("No data rows");
+        DATA = { period, rsms, dms, items, rows };
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        pill.className = "sync-pill";
+        text.textContent = `Live • ${hh}:${mm} (${period})`;
+        render();
+      } catch (err) {
+        console.warn("Sheet sync error:", err);
+        pill.className = "sync-pill err";
+        text.textContent = "Sync failed";
+      } finally {
+        icon.classList.remove("spin");
+      }
+    }
+
+    function buildReps(rows) {
+      const m = {};
+      rows.forEach(r => {
+        if (!m[r[3]]) {
+          m[r[3]] = {
+            pos: r[3], rawName: r[2], name: cleanLabel(r[2]), rsm: r[0], dm: r[1],
+            items: [0,0,0,0,0], targets: [0,0,0,0,0], s: 0, t: 0,
+            cr: r[9] ?? null, am: r[10] ?? null, pm: r[11] ?? null, hasNeg: false
+          };
+        }
+        const [tv, sv] = ts(r);
+        if (r[4] < 5) { m[r[3]].items[r[4]] += sv; m[r[3]].targets[r[4]] += tv; }
+        if (sv < 0) m[r[3]].hasNeg = true;
+        m[r[3]].s += sv;
+        m[r[3]].t += tv;
+      });
+      return Object.values(m).map(x => ({ ...x, ach: x.t > 0 ? (x.s / x.t) * 100 : 0 }));
+    }
+
+    function baseRows() {
+      return DATA.rows.filter(r =>
+        (state.rsm < 0 || r[0] === state.rsm) &&
+        (state.dm < 0 || r[1] === state.dm) &&
+        (state.status === "all" || (state.status === "active" ? !isVac(r[2]) : isVac(r[2])))
+      );
+    }
+
+    function visibleRows() {
+      const b = baseRows();
+      return state.rep ? b.filter(r => r[3] === state.rep) : b;
+    }
+
+    function renderKPIs() {
+      const allReps = buildReps(DATA.rows);
+      const retCount = DATA.rows.filter(r => ts(r)[1] < 0).length;
+      document.getElementById("tab-ret-cnt").textContent = retCount;
+
+      const vis = visibleRows();
+      const visReps = buildReps(vis);
+      let s = 0, t = 0, negRows = 0;
+      vis.forEach(r => { const [tv, sv] = ts(r); s += sv; t += tv; if (sv < 0) negRows++; });
+      const ach = t > 0 ? (s / t) * 100 : 0;
+
+      const actCnt = visReps.filter(x => !isVac(x.rawName)).length;
+      const vacCnt = visReps.filter(x => isVac(x.rawName)).length;
+      const crReps = visReps.filter(x => x.cr !== null);
+      const avgCr = crReps.length ? crReps.reduce((a, b) => a + b.cr, 0) / crReps.length : null;
+      const totAm = visReps.reduce((a, b) => a + (b.am || 0), 0);
+      const totPm = visReps.reduce((a, b) => a + (b.pm || 0), 0);
+
+      const d = dec();
+      const isDark = document.documentElement.classList.contains("dark");
+      const spStroke = isDark ? "#26A4BA" : "#0B5D6B";
+
+      const scopeLbl = state.rep
+        ? (visReps[0]?.name || state.rep)
+        : state.dm >= 0 ? cleanLabel(DATA.dms[state.dm])
+        : state.rsm >= 0 ? shortRsm(DATA.rsms[state.rsm])
+        : "All GIT Line";
+
+      const subLine3 = state.rep
+        ? `Status: ${isVac(visReps[0]?.rawName) ? 'Vacant' : 'Active'}${negRows ? ` • Returns: ${negRows}` : ''}`
+        : `Active: ${actCnt} • Vacant: ${vacCnt}${negRows ? ` • Returns: ${negRows}` : ''}`;
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi hero">
+          <div class="kpi-top">
+            <span class="kpi-lbl">${state.rsm < 0 && state.dm < 0 && !state.rep && state.status === 'all' ? 'Total Actual Sales' : 'Selected Sales'}</span>
+            <span class="kpi-tag">${visReps.length} ${visReps.length === 1 ? 'Rep' : 'Reps'}</span>
+          </div>
+          <div class="kpi-val tabular">${fmt(s, d)}<small>${unit()}</small></div>
+          <div class="kpi-sub"><span>${scopeLbl}</span></div>
+          ${sparkSvg("#A3E4EE", "#FFFFFF", "M0,25 C35,20 65,23 98,14 C132,12 156,16 180,6")}
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-lbl">Approved Target</span>
+            <span class="kpi-tag">${DATA.period || "Nov 2026"}</span>
+          </div>
+          <div class="kpi-val tabular">${fmt(t, d)}<small>${unit()}</small></div>
+          <div class="kpi-sub"><span>Target for current selection</span></div>
+          ${sparkSvg(spStroke, spStroke, "M0,26 C40,20 75,18 110,14 C140,12 160,10 180,7")}
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-lbl">Overall Achievement</span>
+            <span class="kpi-tag" style="background:${achBg(ach)};color:${achColor(ach)}">${ach >= 35 ? 'On Track' : ach >= 15 ? 'In Progress' : 'Needs Focus'}</span>
+          </div>
+          <div class="kpi-val tabular" style="color:${achColor(ach)}">${ach.toFixed(2)}%</div>
+          <div class="kpi-prog"><div class="kpi-prog-fill" style="width:${Math.min(100, Math.max(0, ach))}%;background:${achColor(ach)}"></div></div>
+          <div class="kpi-sub"><span>${subLine3}</span></div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-lbl">${state.rep ? 'Rep Call Rate' : 'Avg Call Rate'}</span>
+            <span class="kpi-tag" style="background:${avgCr !== null ? crBg(avgCr) : 'var(--brand-soft)'};color:${avgCr !== null ? crColor(avgCr) : 'var(--brand)'}">${crReps.length} Tracked</span>
+          </div>
+          <div class="kpi-val tabular" style="color:${avgCr !== null ? crColor(avgCr) : 'var(--muted)'}">${avgCr !== null ? avgCr.toFixed(1) + '%' : '—'}</div>
+          <div class="kpi-sub tabular"><span>AM: <strong style="color:var(--ink)">${fmt(totAm)}</strong> • PM: <strong style="color:var(--ink)">${fmt(totPm)}</strong></span></div>
+          ${sparkSvg(spStroke, spStroke, "M0,23 C36,24 72,14 108,16 C140,14 158,10 180,8")}
+        </div>
+      `;
+    }
+
+    function renderAnalytics() {
+      const vis = visibleRows();
+      const d = dec();
+      const scopeName = state.rep ? "Selected Rep" : state.dm >= 0 ? cleanLabel(DATA.dms[state.dm]) : state.rsm >= 0 ? shortRsm(DATA.rsms[state.rsm]) : "All GIT Line";
+      document.getElementById("prodChartSub").textContent = `${scopeName} (${unit()})`;
+
+      const pStats = COL_ORDER.map((idx, pos) => {
+        let s = 0, t = 0;
+        vis.forEach(r => { if (r[4] === idx) { const [tv, sv] = ts(r); s += sv; t += tv; } });
+        return { label: COL_LABELS[pos], name: SHORT_NAME[idx], s, t, ach: t > 0 ? (s / t) * 100 : 0 };
+      });
+      const maxVal = Math.max(1, ...pStats.flatMap(x => [Math.max(0, x.s), x.t]));
+      document.getElementById("skuChart").innerHTML = pStats.map(x => {
+        const sp = Math.max(x.s > 0 ? 3 : 0, Math.round((Math.max(0, x.s) / maxVal) * 100));
+        const tp = Math.max(x.t > 0 ? 3 : 0, Math.round((x.t / maxVal) * 100));
+        return `
+          <div class="sku-bar-row" title="${x.name}: Sales ${fmt(x.s, d)} / Target ${fmt(x.t, d)} (${x.ach.toFixed(1)}%)">
+            <div class="sku-lbl">${x.label}</div>
+            <div class="sku-tracks">
+              <div class="bar-track"><div class="bar-fill" style="width:${sp}%;background:${x.s < 0 ? 'var(--bad)' : 'var(--brand)'}"></div></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${tp}%;background:var(--brand-mint)"></div></div>
+            </div>
+            <div class="sku-nums tabular">
+              <span class="n-s" style="${x.s < 0 ? 'color:var(--bad)' : ''}">${fmt(x.s, d)} (${x.ach.toFixed(0)}%)</span>
+              <span class="n-t">T: ${fmt(x.t, d)}</span>
+            </div>
+          </div>`;
+      }).join("");
+
+      const stFilter = r => state.status === "all" || (state.status === "active" ? !isVac(r[2]) : isVac(r[2]));
+      const rsmStats = DATA.rsms.map((name, id) => {
+        const rs = DATA.rows.filter(r => r[0] === id && stFilter(r));
+        let s = 0, t = 0; rs.forEach(r => { const [tv, sv] = ts(r); s += sv; t += tv; });
+        const reps = buildReps(rs);
+        const crList = reps.filter(x => x.cr !== null);
+        const cr = crList.length ? crList.reduce((a, b) => a + b.cr, 0) / crList.length : null;
+        return { id, name: shortRsm(name), s, t, ach: t > 0 ? (s / t) * 100 : 0, cr, n: reps.length };
+      });
+      const maxRsm = Math.max(1, ...rsmStats.map(x => Math.max(0, x.s)));
+      document.getElementById("rsmCompList").innerHTML = rsmStats.map(x => {
+        const pct = Math.max(4, Math.round((Math.max(0, x.s) / maxRsm) * 100));
+        return `
+          <button type="button" class="rsm-comp-card ${state.rsm === x.id ? 'on' : ''}" onclick="setRsm(${state.rsm === x.id ? -1 : x.id})">
+            <div class="rsm-comp-top">
+              <span class="rsm-comp-name">${x.name}</span>
+              <span class="rsm-comp-val tabular">${fmt(x.s, d)} ${unit()} • ${x.ach.toFixed(1)}%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--brand)"></div></div>
+            <div class="rsm-comp-meta">
+              <span>${x.n} Reps</span>
+              <span>${x.cr !== null ? `Call Rate: ${x.cr.toFixed(1)}%` : 'No Activity'}</span>
+            </div>
+          </button>`;
+      }).join("");
+    }
+
+    function renderFilters() {
+      document.getElementById("tab-overview").classList.toggle("on", state.view === "overview");
+      document.getElementById("tab-team").classList.toggle("on", state.view === "team");
+      document.getElementById("tab-returns").classList.toggle("on", state.view === "returns");
+
+      const stFilter = r => state.status === "all" || (state.status === "active" ? !isVac(r[2]) : isVac(r[2]));
+      const countReps = (rsmId) => new Set(DATA.rows.filter(r => stFilter(r) && (rsmId < 0 || r[0] === rsmId)).map(r => r[3])).size;
+
+      const rsmItems = [
+        { id: -1, label: "All GIT Line", cnt: countReps(-1) },
+        ...DATA.rsms.map((name, id) => ({ id, label: shortRsm(name), cnt: countReps(id) }))
+      ];
+      document.getElementById("rsmSeg").innerHTML = rsmItems.map(x => `
+        <button type="button" class="rsm-btn ${state.rsm === x.id ? 'on' : ''}" onclick="setRsm(${x.id})">
+          <span>${x.label}</span>
+          <span class="rsm-cnt">${x.cnt}</span>
+        </button>
+      `).join("");
+
+      const availDms = [...new Set(DATA.rows.filter(r => state.rsm < 0 || r[0] === state.rsm).map(r => r[1]))];
+      const dmSelect = document.getElementById("dmSelect");
+      dmSelect.innerHTML = `<option value="-1">DM: All (${availDms.length})</option>` +
+        availDms.map(id => `<option value="${id}" ${state.dm === id ? 'selected' : ''}>DM: ${cleanLabel(DATA.dms[id])}</option>`).join("");
+
+      document.querySelectorAll(".st-btn").forEach(b => b.classList.toggle("on", b.dataset.st === state.status));
+      document.querySelectorAll(".sort-btn").forEach(b => b.classList.toggle("on", b.dataset.sort === state.sort));
+      document.getElementById("btnClearRep").style.display = state.rep ? "inline-flex" : "none";
+    }
+
+    function renderRepDropdown() {
+      const dd = document.getElementById("repDropdown");
+      const q = document.getElementById("repSearch").value.trim().toLowerCase();
+      const list = buildReps(baseRows()).sort((a, b) => a.name.localeCompare(b.name));
+      const matched = q ? list.filter(r => r.name.toLowerCase().includes(q) || r.rawName.toLowerCase().includes(q) || r.pos.toLowerCase().includes(q) || cleanLabel(DATA.dms[r.dm]).toLowerCase().includes(q)) : list;
+      const d = dec();
+
+      if (!matched.length) {
+        dd.innerHTML = `<div style="padding:14px;text-align:center;font-size:12px;color:var(--muted)">No matching Medical Rep found</div>`;
+        return;
+      }
+      dd.innerHTML = matched.map(r => `
+        <button type="button" class="c-opt ${state.rep === r.pos ? 'on' : ''}" onclick="pickRep('${r.pos.replace(/'/g, "\\'")}')">
+          <div style="min-width:0">
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name}</div>
+            <div class="c-opt-sub">${r.pos} • ${cleanLabel(DATA.dms[r.dm])}</div>
+          </div>
+          <div class="tabular" style="text-align:right;flex-shrink:0">
+            <div style="font-size:12px;font-weight:900">${fmt(r.s, d)} ${unit()}</div>
+            <div class="c-opt-sub" style="font-weight:800">${r.ach.toFixed(1)}%</div>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function setDropdown(open) {
+      state.ddOpen = open;
+      document.getElementById("repDropdown").classList.toggle("open", open);
+      if (open) renderRepDropdown();
+    }
+
+    function renderSpotlight() {
+      const box = document.getElementById("repSpotlight");
+      if (!state.rep) { box.style.display = "none"; return; }
+      const rep = buildReps(DATA.rows.filter(r => r[3] === state.rep))[0];
+      if (!rep) { box.style.display = "none"; return; }
+      const d = dec();
+      box.style.display = "block";
+      box.innerHTML = `
+        <article class="spotlight">
+          <div class="spot-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="spot-name">${rep.name}</span>
+                <span class="badge b-teal">${rep.pos}</span>
+                ${isVac(rep.rawName) ? `<span class="badge b-warn">Vacant</span>` : ''}
+                ${rep.cr !== null ? `<span class="badge" style="background:${crBg(rep.cr)};color:${crColor(rep.cr)}">Call Rate: ${rep.cr.toFixed(1)}%</span>` : ''}
+              </div>
+              <div class="panel-sub" style="margin-top:4px">${cleanLabel(DATA.dms[rep.dm])} • ${shortRsm(DATA.rsms[rep.rsm])}${rep.cr !== null ? ` • AM ${rep.am} / PM ${rep.pm}` : ''}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="tabular" style="text-align:right">
+                <div style="font-size:11px;color:var(--muted)">Sales / Target</div>
+                <div style="font-size:15px;font-weight:900;color:${rep.s < 0 ? 'var(--bad)' : 'var(--ink)'}">${fmt(rep.s, d)} <span style="font-size:12px;color:var(--muted)">/ ${fmt(rep.t, d)} ${unit()}</span></div>
+              </div>
+              <span class="badge" style="font-size:13px;padding:6px 12px;background:${achBg(rep.ach)};color:${achColor(rep.ach)}">${rep.ach.toFixed(1)}%</span>
+              <button type="button" class="tbtn" onclick="clearRep()">✕ All Reps</button>
+            </div>
+          </div>
+          <div class="spot-grid">
+            ${COL_ORDER.map(idx => {
+              const sv = rep.items[idx], tv = rep.targets[idx];
+              const ap = tv > 0 ? (sv / tv) * 100 : 0;
+              return `
+                <div class="spot-tile">
+                  <div style="display:flex;justify-content:space-between;font-size:12px">
+                    <strong>${SHORT_NAME[idx]}</strong>
+                    <span class="tabular" style="color:${achColor(ap)};font-weight:900">${ap.toFixed(0)}%</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, ap))}%;background:${sv < 0 ? 'var(--bad)' : achColor(ap)}"></div></div>
+                  <div class="tabular" style="display:flex;justify-content:space-between;font-size:11.5px">
+                    <strong style="${sv < 0 ? 'color:var(--bad)' : ''}">${fmt(sv, d)}</strong>
+                    <span style="color:var(--muted)">/ ${fmt(tv, d)}</span>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </article>`;
+    }
+
+    function renderTable() {
+      const tableCard = document.getElementById("tableCard");
+      // Hide redundant 1-row table when a single rep spotlight is active
+      if (state.rep) { tableCard.style.display = "none"; return; }
+      tableCard.style.display = "block";
+
+      let list = buildReps(visibleRows());
+      if (state.view === "returns") list = list.filter(r => r.hasNeg || r.s < 0);
+      list.sort((a, b) => {
+        if (state.sort === "name") return a.name.localeCompare(b.name);
+        if (state.sort === "ach") return b.ach - a.ach;
+        if (state.sort === "cr") return (b.cr ?? -1) - (a.cr ?? -1);
+        return b.s - a.s;
+      });
+
+      const d = dec();
+      const scopeName = state.view === "returns" ? "Reps with Returns" : state.dm >= 0 ? cleanLabel(DATA.dms[state.dm]) : state.rsm >= 0 ? shortRsm(DATA.rsms[state.rsm]) : "GIT Line";
+      document.getElementById("tblTitle").textContent = `${scopeName} (${list.length} ${list.length === 1 ? 'Rep' : 'Reps'})`;
+
+      document.getElementById("tblHead").innerHTML =
+        `<th>Medical Rep</th><th>Call Rate</th><th>AM / PM</th>` +
+        COL_LABELS.map(l => `<th>${l}</th>`).join("") +
+        `<th>Sales (${unit()})</th><th>Target</th><th>Ach%</th>`;
+
+      document.getElementById("tblBody").innerHTML = list.map(r => {
+        const open = state.expanded === r.pos;
+        const crHtml = r.cr !== null
+          ? `<span class="badge tabular" style="background:${crBg(r.cr)};color:${crColor(r.cr)}">${r.cr.toFixed(1)}%</span>`
+          : `<span style="color:var(--muted)">—</span>`;
+        const ampm = r.am !== null ? `<span class="tabular">${r.am} / ${r.pm}</span>` : `<span style="color:var(--muted)">—</span>`;
+        let html = `
+          <tr class="${r.hasNeg || r.s < 0 ? 'tr-ret' : ''}" onclick="toggleExp('${r.pos.replace(/'/g, "\\'")}')">
+            <td>
+              <div style="font-weight:900;color:var(--ink)">
+                <span style="color:var(--brand);margin-right:5px;font-size:10px">${open ? '▾' : '▸'}</span>${r.name}
+                ${isVac(r.rawName) ? `<span class="badge b-warn" style="margin-left:5px">Vacant</span>` : ''}
+              </div>
+              <div style="font-size:11px;color:var(--muted);padding-left:14px">${cleanLabel(DATA.dms[r.dm])}</div>
+            </td>
+            <td>${crHtml}</td>
+            <td>${ampm}</td>
+            ${COL_ORDER.map(idx => {
+              const v = r.items[idx];
+              if (v < 0) return `<td><span class="badge b-bad tabular">${fmt(v, d)}</span></td>`;
+              return `<td class="tabular" style="${v === 0 ? 'color:var(--muted-2)' : ''}">${fmt(v, d)}</td>`;
+            }).join("")}
+            <td class="tabular" style="font-weight:900;${r.s < 0 ? 'color:var(--bad)' : ''}">${r.s < 0 ? `<span class="badge b-bad">${fmt(r.s, d)}</span>` : fmt(r.s, d)}</td>
+            <td class="tabular" style="color:var(--muted)">${fmt(r.t, d)}</td>
+            <td>
+              <div class="ach-cell tabular">
+                <div class="ach-mini"><div style="width:${Math.min(100, Math.max(0, r.ach))}%;background:${achColor(r.ach)}"></div></div>
+                <span style="color:${achColor(r.ach)};font-weight:900;font-size:11.5px;min-width:44px;text-align:right">${r.ach.toFixed(1)}%</span>
+              </div>
+            </td>
+          </tr>`;
+        if (open) {
+          html += `<tr style="background:var(--bg)"><td colspan="11" style="padding:12px 16px;text-align:left">
+            <div class="spot-grid">
+              ${COL_ORDER.map(idx => {
+                const sv = r.items[idx], tv = r.targets[idx], ap = tv > 0 ? (sv / tv) * 100 : 0;
+                return `<div class="spot-tile" style="padding:9px 11px">
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px"><strong>${SHORT_NAME[idx]}</strong><span style="color:${achColor(ap)};font-weight:900">${ap.toFixed(1)}%</span></div>
+                  <div class="tabular" style="display:flex;justify-content:space-between;font-size:11px"><strong style="${sv < 0 ? 'color:var(--bad)' : ''}">${fmt(sv, d)}</strong><span style="color:var(--muted)">T: ${fmt(tv, d)}</span></div>
+                </div>`;
+              }).join("")}
+            </div>
+          </td></tr>`;
+        }
+        return html;
+      }).join("") || `<tr><td colspan="11" style="padding:28px;color:var(--muted)">No reps match the current filters</td></tr>`;
+
+      const iSum = [0,0,0,0,0]; let totS = 0, totT = 0;
+      list.forEach(r => { r.items.forEach((v, i) => iSum[i] += v); totS += r.s; totT += r.t; });
+      const crReps = list.filter(x => x.cr !== null);
+      const avgCr = crReps.length ? crReps.reduce((a, b) => a + b.cr, 0) / crReps.length : null;
+      const totAm = list.reduce((a, b) => a + (b.am || 0), 0);
+      const totPm = list.reduce((a, b) => a + (b.pm || 0), 0);
+      const ta = totT > 0 ? (totS / totT) * 100 : 0;
+
+      document.getElementById("tblFoot").innerHTML = `<tr>
+        <td>Total (${list.length})</td>
+        <td class="tabular">${avgCr !== null ? avgCr.toFixed(1) + '%' : '—'}</td>
+        <td class="tabular">${fmt(totAm)} / ${fmt(totPm)}</td>
+        ${COL_ORDER.map(idx => `<td class="tabular">${fmt(iSum[idx], d)}</td>`).join("")}
+        <td class="tabular">${fmt(totS, d)}</td>
+        <td class="tabular">${fmt(totT, d)}</td>
+        <td class="tabular" style="color:${achColor(ta)}">${ta.toFixed(2)}%</td>
+      </tr>`;
+
+      // Mobile Rep Cards
+      document.getElementById("mobCards").innerHTML = list.map(r => `
+        <div class="m-card ${r.hasNeg || r.s < 0 ? 'is-ret' : ''}" onclick="pickRep('${r.pos.replace(/'/g, "\\'")}')">
+          <div class="m-head">
+            <div>
+              <div class="m-name">${r.name}</div>
+              <div class="m-dm">${cleanLabel(DATA.dms[r.dm])}${r.cr !== null ? ` • CR ${r.cr.toFixed(1)}%` : ''}</div>
+            </div>
+            <span class="badge tabular" style="background:${achBg(r.ach)};color:${achColor(r.ach)}">${r.ach.toFixed(1)}%</span>
+          </div>
+          <div class="m-skus">
+            ${COL_ORDER.map((idx, p) => `<div class="m-sku ${r.items[idx] < 0 ? 'neg' : ''}"><span>${COL_LABELS[p]}</span><strong class="tabular">${fmt(r.items[idx], d)}</strong></div>`).join("")}
+          </div>
+          <div class="m-foot tabular">
+            <span>Sales: <strong style="color:${r.s < 0 ? 'var(--bad)' : 'var(--brand)'}">${fmt(r.s, d)} ${unit()}</strong></span>
+            <span>Target: ${fmt(r.t, d)}</span>
+          </div>
+        </div>
+      `).join("") || `<div style="padding:20px;text-align:center;color:var(--muted)">No reps match the current filters</div>`;
+    }
+
+    function render() {
+      renderKPIs();
+      renderAnalytics();
+      renderFilters();
+      renderSpotlight();
+      if (state.ddOpen) renderRepDropdown();
+      renderTable();
+    }
+
+    function setView(v) { state.view = v; state.rep = ""; document.getElementById("repSearch").value = ""; render(); }
+    function setRsm(id) { state.rsm = id; state.dm = -1; state.rep = ""; state.expanded = null; document.getElementById("repSearch").value = ""; render(); }
+    function pickRep(pos) {
+      state.rep = pos;
+      const found = buildReps(DATA.rows.filter(r => r[3] === pos))[0];
+      if (found) document.getElementById("repSearch").value = found.name;
+      setDropdown(false);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function clearRep() { state.rep = ""; state.expanded = null; document.getElementById("repSearch").value = ""; render(); }
+    function toggleExp(pos) { state.expanded = state.expanded === pos ? null : pos; renderTable(); }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById("btnVal").classList.toggle("on", m === "val");
+      document.getElementById("btnQty").classList.toggle("on", m === "qty");
+      render();
+    }
+    document.getElementById("btnVal").onclick = () => setMode("val");
+    document.getElementById("btnQty").onclick = () => setMode("qty");
+    document.getElementById("btnRefresh").onclick = () => syncFromSheet();
+    document.getElementById("btnClearRep").onclick = clearRep;
+    document.getElementById("dmSelect").onchange = (e) => { state.dm = +e.target.value; state.rep = ""; state.expanded = null; document.getElementById("repSearch").value = ""; render(); };
+
+    document.querySelectorAll(".st-btn").forEach(b => { b.onclick = () => { state.status = b.dataset.st; state.rep = ""; state.expanded = null; document.getElementById("repSearch").value = ""; render(); }; });
+    document.querySelectorAll(".sort-btn").forEach(b => { b.onclick = () => { state.sort = b.dataset.sort; renderFilters(); renderTable(); }; });
+
+    const repSearch = document.getElementById("repSearch");
+    repSearch.onfocus = () => setDropdown(true);
+    repSearch.oninput = () => { if (!repSearch.value.trim() && state.rep) { state.rep = ""; render(); } setDropdown(true); };
+    document.getElementById("repToggle").onclick = (e) => { e.stopPropagation(); setDropdown(!state.ddOpen); if (state.ddOpen) repSearch.focus(); };
+
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("comboWrap").contains(e.target)) setDropdown(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.ddOpen) { setDropdown(false); repSearch.blur(); }
+    });
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      document.getElementById("btnTheme").textContent = dark ? "☀️" : "🌙";
+      try { localStorage.setItem("inc_sales_theme", dark ? "dark" : "light"); } catch (_) {}
+    }
+    document.getElementById("btnTheme").onclick = () => { applyTheme(!document.documentElement.classList.contains("dark")); renderKPIs(); };
+    try { if (localStorage.getItem("inc_sales_theme") === "dark") applyTheme(true); } catch (_) {}
+
+    document.getElementById("btnCsv").onclick = () => {
+      const list = buildReps(visibleRows());
+      const lines = [["Position","Medical Rep","RSM","DM","Call Rate %","AM","PM",...COL_LABELS,"Sales","Target","Ach%"].join(",")];
+      list.forEach(r => lines.push([r.pos,`"${r.rawName}"`,`"${DATA.rsms[r.rsm]}"`,`"${DATA.dms[r.dm]}"`,r.cr ?? "",r.am ?? "",r.pm ?? "",...COL_ORDER.map(i=>r.items[i].toFixed(1)),r.s.toFixed(1),r.t.toFixed(1),r.ach.toFixed(2)].join(",")));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8;"}));
+      a.download = `GIT_Line_Sales_${(DATA.period || "Nov2026").replace(/\s+/g,"_")}_${state.mode}.csv`;
+      a.click();
+    };
+
+    syncFromSheet();
+  </script>
+</body>
+</html>
